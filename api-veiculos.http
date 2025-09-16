@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:8080
+@json = application/json
+
+### 1) Criar veículo
+POST {{baseUrl}}/veiculos
+Content-Type: {{json}}
+
+{
+  "modelo": "Civic",
+  "anoFabricacao": 2021,
+  "placa": "ABC-1234",
+  "acessorios": [
+    { "nome": "Airbag" },
+    { "nome": "Som premium" }
+  ]
+}
+
+### 2) Listar veículos
+GET {{baseUrl}}/veiculos
+
+### 3) Obter veículo por id
+# Substitua o id conforme retorno do passo 1
+GET {{baseUrl}}/veiculos/1
+
+### 4) Adicionar acessório a um veículo
+# Substitua o id conforme necessário
+POST {{baseUrl}}/veiculos/1/acessorios
+Content-Type: {{json}}
+
+{ "nome": "Teto solar" }
+
+### 5) Remover acessório de um veículo
+# Substitua id do veículo e do acessório (veja retorno do passo 4 ou GET /veiculos/{id})
+DELETE {{baseUrl}}/veiculos/1/acessorios/3
+
+### 6) Atualizar veículo (substitui coleção de acessórios)
+PUT {{baseUrl}}/veiculos/1
+Content-Type: {{json}}
+
+{
+  "modelo": "Civic Touring",
+  "anoFabricacao": 2022,
+  "placa": "ABC-1234",
+  "acessorios": [
+    { "nome": "Alarme" }
+  ]
+}
+
+### 7) Excluir veículo
+DELETE {{baseUrl}}/veiculos/1
